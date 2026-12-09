@@ -24,6 +24,7 @@ class ValidatorsTest {
         assertFalse(Validators.isValidFullName(null));
     }
 
+
     @ParameterizedTest
     @ValueSource(strings = {"4512", "0000", "9999"})
     @DisplayName("Валидация серии паспорта (Позитив)")

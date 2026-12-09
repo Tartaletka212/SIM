@@ -61,11 +61,12 @@ class ValidatorsTest {
     void testPhone() {
         assertTrue(Validators.isValidPhone("+79121234567"));
         assertTrue(Validators.isValidPhone("+79812223344"));
+        assertTrue(Validators.isValidPhone("89121234567"));
+        assertTrue(Validators.isValidPhone("+7 912 123 45 67")); // пробелы
 
-        assertFalse(Validators.isValidPhone("89121234567")); // нет +7
         assertFalse(Validators.isValidPhone("+7912123456")); // мало цифр
         assertFalse(Validators.isValidPhone("+791212345678")); // много цифр
-        assertFalse(Validators.isValidPhone("+7 912 123 45 67")); // пробелы
+
     }
 
     @Test

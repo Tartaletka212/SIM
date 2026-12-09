@@ -102,17 +102,22 @@ public class SimShopModel {
         if (!Validators.isValidPassportSeries(s)) return "Серия паспорта: ровно четыре цифры";
         if (!Validators.isValidPassportNumber(n)) return "Номер паспорта: ровно шесть цифр";
         if (!Validators.isValidDepartmentCode(c)) return "Код подразделения: формат 123-456";
-        if (!Validators.isValidPhone(p))          return "Телефон: начинается с +7, далее ровно 10 цифр";
+        if (!Validators.isValidPhone(p))          return "Телефон: неверный формат";
         if (!Validators.isValidDate(d))           return "Дата: формат ДД.ММ.ГГГГ и существующая дата";
 
         Integer price = PRICES.get(t);
         if (price == null) return "Тариф: выберите тариф из списка";
 
-        if (repository.existsByPhone(p)) return "Телефон: номер уже есть в журнале";
+        // НОРМАЛИЗАЦИЯ: приводим к виду +7XXXXXXXXXX, чтобы 8 912... и +7 912... считались одним номером
+        String normalizedPhone = Validators.normalizePhone(p);
+
+        if (repository.existsByPhone(normalizedPhone)) {
+            return "Телефон: номер уже есть в журнале";
+        }
 
         repository.save(new SimSale(
                 Validators.parseDate(d),
-                f, s, n, c, p, t, price
+                f, s, n, c, normalizedPhone, t, price // сохраняем уже нормализованный номер
         ));
         notifyObservers();
         return null;

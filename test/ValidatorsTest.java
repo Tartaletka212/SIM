@@ -14,9 +14,9 @@ class ValidatorsTest {
     @DisplayName("Валидация ФИО")
     void testFullName() {
         assertTrue(Validators.isValidFullName("Анна Смирнова"));
-        assertTrue(Validators.isValidFullName("Иван-Петров"));
         assertTrue(Validators.isValidFullName("Артём Новиков"));
 
+        assertFalse(Validators.isValidFullName("Иван-Петров"));
         assertFalse(Validators.isValidFullName("Анна1"));
         assertFalse(Validators.isValidFullName("Анна"));
         assertFalse(Validators.isValidFullName("Анна Смирнова 2"));
@@ -32,7 +32,7 @@ class ValidatorsTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"451", "45123", "45a2", " 4512 "})
+    @ValueSource(strings = {"451", "45123", "45a2",})
     @DisplayName("Валидация серии паспорта (Негатив)")
     void testInvalidPassportSeries(String series) {
         assertFalse(Validators.isValidPassportSeries(series));

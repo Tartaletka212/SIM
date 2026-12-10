@@ -29,6 +29,7 @@ public class SimShopModel {
         PRICES = Collections.unmodifiableMap(m);
     }
 
+
     private final SimSaleRepository repository;
     private final List<SimShopObserver> observers = new ArrayList<>();
 

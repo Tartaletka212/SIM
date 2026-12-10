@@ -5,6 +5,7 @@ import application.SimShopModel;
 import domain.SimSale;
 import infrastructure.InMemorySimSaleRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -17,7 +18,22 @@ class SimShopModelTest {
     @BeforeEach
     void setUp() {
         // Перед каждым тестом создаем чистую модель со стартовыми данными
+       // model = new SimShopModel(new InMemorySimSaleRepository());
         model = new SimShopModel(new InMemorySimSaleRepository());
+        InMemorySimSaleRepository repo = new InMemorySimSaleRepository();
+        repo.save(new SimSale(LocalDate.of(2026, 12, 3),  "Анна Смирнова",  "1111", "111111", "450-001", "+79000000001", "Безлим",  900));
+        repo.save(new SimSale(LocalDate.of(2026, 12, 3),  "Пётр Иванов",    "2222", "222222", "450-002", "+79121234567", "Безлим",  900));
+        repo.save(new SimSale(LocalDate.of(2026, 12, 3),  "Мария Петрова",  "3333", "333333", "450-003", "+79000000003", "Старт",   300));
+        repo.save(new SimSale(LocalDate.of(2026, 12, 3),  "Олег Сидоров",   "4444", "444444", "450-004", "+79000000004", "Оптимум", 500));
+        repo.save(new SimSale(LocalDate.of(2026, 12, 1),  "Мария Петрова",  "3333", "333333", "450-003", "+79000000005", "Старт",   300));
+        repo.save(new SimSale(LocalDate.of(2026, 12, 2),  "Олег Сидоров",   "4444", "444444", "450-004", "+79000000006", "Оптимум", 500));
+        repo.save(new SimSale(LocalDate.of(2026, 11, 28), "Ирина Волкова",  "5555", "555555", "450-005", "+79000000007", "Безлим",  900));
+        repo.save(new SimSale(LocalDate.of(2026, 11, 29), "Дмитрий Козлов", "6666", "666666", "450-006", "+79000000008", "Старт",   300));
+        repo.save(new SimSale(LocalDate.of(2026, 5, 10),  "Анна Смирнова",  "1111", "111111", "450-001", "+79000000009", "Премиум", 1500));
+        repo.save(new SimSale(LocalDate.of(2026, 6, 15),  "Сергей Морозов", "7777", "777777", "450-007", "+79000000010", "Безлим",  900));
+        repo.save(new SimSale(LocalDate.of(2026, 7, 20),  "Елена Новикова", "8888", "888888", "450-008", "+79000000011", "Оптимум", 500));
+        repo.save(new SimSale(LocalDate.of(2025, 12, 3),  "Павел Соколов",  "9999", "999999", "450-009", "+79000000012", "Премиум", 1500));
+        model = new SimShopModel(repo);
     }
 
     @Test

@@ -36,6 +36,7 @@ class SimShopModelTest {
         model = new SimShopModel(repo);
     }
 
+
     @Test
     @DisplayName("Стартовые данные и статистика без фильтров")
     void testInitialStats() {
